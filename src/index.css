@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-stencil: 'Black Ops One', 'Impact', sans-serif;
+    --font-tactical: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-tactical);
+    background-color: #121417;
+    color: #F2E8DC;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+}
+
+.font-stencil {
+  font-family: var(--font-stencil);
+}
+
+.font-tactical {
+  font-family: var(--font-tactical);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.chamfer-card {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.chamfer-button {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.18) 50%,
+    rgba(0, 0, 0, 0.18)
+  );
+  background-size: 100% 4px;
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 1.8s infinite ease-in-out;
+}
